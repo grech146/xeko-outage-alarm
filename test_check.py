@@ -34,6 +34,8 @@ class Fake(BaseHTTPRequestHandler):
             return self.wfile.write(b"<html>offline</html>")
         if code != 200:
             return self._send(code, {"message": "Workspace offline"})
+        if "ySSAr8ZrBmgx16GM" in self.path:  # the follow-up sender entry: switched off, so silent and never switched on
+            return self._send(200, {"active": False, "versionId": "sender"})
         self._send(200, {"active": STATE["active"], "versionId": STATE["version"],
                          "activeVersionId": STATE["version"] if STATE["active"] else None})
 
